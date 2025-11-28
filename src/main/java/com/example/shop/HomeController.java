@@ -11,8 +11,12 @@ public class HomeController {
         return "index";
     }
 
-      @GetMapping("/login")
+    @GetMapping("/login")
     public String login() {
         return "login";
+    }
+    @GetMapping("/basket")
+    public String basket() {
+        return "basket";
     }
 }
