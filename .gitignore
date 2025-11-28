@@ -31,3 +31,8 @@ build/
 
 ### VS Code ###
 .vscode/
+
+crmdb.mv.db
+crmdb.lock.db
+*.mv.db
+*.lock.db
