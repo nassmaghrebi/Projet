@@ -1,6 +1,5 @@
-
 <!DOCTYPE html>
-<html lang="en">
+<html lang="fr">
 <head>
     <title>Retour Marché</title>
     <th:block th:replace="~{fragments/head :: head}"></th:block>
@@ -10,7 +9,7 @@
 <main class="d-flex justify-content-center mt-4">
     <div class="container" style="max-width: 420px;">
 
-        <ul class="nav nav-tabs mb-3" id="loginTabs" role="tablist">
+        <ul class="nav nav-tabs justify-content-center" id="loginTabs" role="tablist">
             <li class="nav-item" role="presentation">
                 <button class="nav-link active"
                         id="connexion-tab"
@@ -34,75 +33,87 @@
             </li>
         </ul>
 
-        <div class="tab-content" id="loginTabsContent">
+        <div class="tab-content mb-4" id="loginTabsContent"> 
 
             <div class="tab-pane fade show active" id="connexion" role="tabpanel">
-                <div class="card shadow-sm p-4">
-                    <h4 class="text-center mb-3">Connexion</h4>
-
-                    <form method="post" action="/login">
-
-                        <div class="mb-3">
-                            <label for="email" class="form-label">Adresse email :</label>
-                            <input type="email" class="form-control border-dark w-auto d-inline-block"
-                                   id="email" name="email" required>
-                        </div>
-
-                        <div class="mb-3">
-                            <label for="password" class="form-label">Mot de passe :</label>
-                            <input type="password" class="form-control border-dark w-auto d-inline-block"
-                                   id="password" name="password" required>
-                        </div>
-
-                        <button class="btn btn-dark w-100" type="submit">Se connecter</button>
-                    </form>
+                <div class="card shadow-sm p-4 d-flex align-items-center justify-content-center" style="min-height: 450px;"> 
+                    <div class="w-100">
+                        <h4 class="text-center mb-3">Connexion</h4>
+    
+                        <form method="post" action="/login" class="w-75 mx-auto">
+    
+                            <input type="email"
+                                   class="form-control border-dark mb-3"
+                                   id="email"
+                                   name="email"
+                                   placeholder="Adresse email"
+                                   required>
+    
+                            <input type="password"
+                                   class="form-control border-dark mb-3"
+                                   id="password"
+                                   name="password"
+                                   placeholder="Mot de passe"
+                                   required>
+    
+                            <button class="btn btn-dark w-100 mt-2" type="submit">Se connecter</button>
+                        </form>
+                    </div>
                 </div>
             </div>
 
             <div class="tab-pane fade" id="inscription" role="tabpanel">
-                <div class="card shadow-sm p-4">
-                    <h4 class="text-center mb-3">Inscription</h4>
+                <div class="card shadow-sm p-4 d-flex align-items-center justify-content-center" style="min-height: 450px;">
+                    <div class="w-100">
+                        <h4 class="text-center mb-3">Inscription</h4>
 
-                    <form method="post" action="/register">
+                        <form method="post" action="/register" class="w-75 mx-auto">
 
-                        <div class="mb-3">
-                            <label for="nom" class="form-label">Nom :</label>
-                            <input type="text" class="form-control border-dark w-auto"
-                                   id="nom" name="nom" required>
-                        </div>
+                            <input type="text"
+                                   class="form-control border-dark mb-3"
+                                   id="nom"
+                                   name="nom"
+                                   placeholder="Nom"
+                                   required>
 
-                        <div class="mb-3">
-                            <label for="prenom" class="form-label">Prénom :</label>
-                            <input type="text" class="form-control border-dark w-auto"
-                                   id="prenom" name="prenom" required>
-                        </div>
+                            <input type="text"
+                                   class="form-control border-dark mb-3"
+                                   id="prenom"
+                                   name="prenom"
+                                   placeholder="Prénom"
+                                   required>
 
-                        <div class="mb-3">
-                            <label for="email2" class="form-label">Adresse email :</label>
-                            <input type="email" class="form-control border-dark w-auto"
-                                   id="email2" name="email" required>
-                        </div>
+                            <input type="email"
+                                   class="form-control border-dark mb-3"
+                                   id="email2"
+                                   name="email"
+                                   placeholder="Adresse email"
+                                   required>
 
-                        <div class="mb-3">
-                            <label for="password2" class="form-label">Mot de passe :</label>
-                            <input type="password" class="form-control border-dark w-auto"
-                                   id="password2" name="password" required>
-                        </div>
+                            <input type="password"
+                                   class="form-control border-dark mb-3"
+                                   id="password2"
+                                   name="password"
+                                   placeholder="Mot de passe"
+                                   required>
 
-                        <div class="mb-3">
-                            <label for="passwordConfirm" class="form-label">Confirmer mot de passe :</label>
-                            <input type="password" class="form-control border-dark w-auto d-inline-block"
-                                   id="passwordConfirm" name="passwordConfirm" required>
-                        </div>
+                            <input type="password"
+                                   class="form-control border-dark mb-3"
+                                   id="passwordConfirm"
+                                   name="passwordConfirm"
+                                   placeholder="Confirmer mot de passe"
+                                   required>
 
-                        <div class="mb-3">
-                            <label for="telephone" class="form-label">Numéro de téléphone :</label>
-                            <input type="tel" class="form-control border-dark w-auto d-inline-block"
-                                   id="telephone" name="telephone" required>
-                        </div>
+                            <input type="tel"
+                                   class="form-control border-dark mb-3"
+                                   id="telephone"
+                                   name="telephone"
+                                   placeholder="Numéro de téléphone"
+                                   required>
 
-                        <button class="btn btn-dark w-100" type="submit">S'inscrire</button>
-                    </form>
+                            <button class="btn btn-dark w-100 mt-2" type="submit">S'inscrire</button>
+                        </form>
+                    </div>
                 </div>
             </div>
 
