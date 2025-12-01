@@ -1,5 +1,6 @@
 package com.example.shop;
 
+import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
@@ -20,7 +21,9 @@ public abstract class Product {
 
     private String name;
     private Double price;
+    @Column(length = 2048)
     private String imageUrl;
+    @Column(length = 2048)
     private String description;
 
     public Product(String name, Double price, String imageUrl, String description) {
