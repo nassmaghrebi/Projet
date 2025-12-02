@@ -17,6 +17,9 @@ public class DashboardController {
     @Autowired
     private AccessoireRepository accessoireRepository;
 
+    @Autowired
+    private UserRepository usersRepository;
+
     @GetMapping("/dashboard")
     public String dashboard(@RequestParam(required = false, defaultValue = "") String section,
                             Model model,
@@ -40,6 +43,7 @@ public class DashboardController {
 
         model.addAttribute("smartphones", smartphoneRepository.findAll());
         model.addAttribute("accessoires", accessoireRepository.findAll());
+        model.addAttribute("users", usersRepository.findAll());
         model.addAttribute("types", TypeAccessoire.values());
 
         model.addAttribute("couleurs", ProductController.getColorMap());
@@ -71,4 +75,18 @@ public class DashboardController {
         accessoireRepository.deleteById(id);
         return "redirect:/dashboard?section=deleteAccessoire";
     }
+
+    @GetMapping("/deleteUser/{id}")
+    public String deleteUser(@PathVariable Long id, HttpSession session) {
+
+        User user = (User) session.getAttribute("user");
+        if (user == null || !"ADMIN".equals(user.getRole())) {
+            return "redirect:/";
+        }
+
+        usersRepository.deleteById(id);
+        return "redirect:/dashboard?section=users";
+    }
+
+
 }
