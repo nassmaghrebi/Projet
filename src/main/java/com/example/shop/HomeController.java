@@ -1,6 +1,5 @@
 package com.example.shop;
 
-import org.springframework.data.domain.Page;
 import java.util.List;
 
 import jakarta.servlet.http.HttpSession;

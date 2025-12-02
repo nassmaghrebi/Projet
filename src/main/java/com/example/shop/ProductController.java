@@ -37,7 +37,20 @@ public class ProductController {
         stockages.put(512, "512 GB");
         stockages.put(1024, "1 TB");
         stockages.put(2048, "2 TB");
-        return stockages;
+        model.addAttribute("stockages", stockages);
+
+        Map<String, String> couleurs = new LinkedHashMap<>();
+        couleurs.put("Noir", "Noir");
+        couleurs.put("Blanc", "Blanc");
+        couleurs.put("Rouge", "Rouge");
+        couleurs.put("Bleu", "Bleu");
+        couleurs.put("Vert", "Vert");
+        couleurs.put("Or", "Or");
+        couleurs.put("Argent", "Argent");
+        couleurs.put("Gris sidéral", "Gris sidéral");
+        model.addAttribute("couleurs", couleurs);
+
+        return "addSmartphone";
     }
 
     public static Map<String, String> getColorMap() {
@@ -51,15 +64,6 @@ public class ProductController {
         couleurs.put("Argent", "Argent");
         couleurs.put("Gris sidéral", "Gris sidéral");
         return couleurs;
-    }
-
-    // ---- ADD SMARTPHONE ----
-    @GetMapping("/addSmartphone")
-    public String showAddSmartphoneForm(Model model) {
-        model.addAttribute("smartphone", new Smartphone());
-        model.addAttribute("stockages", getStorageMap());
-        model.addAttribute("couleurs", getColorMap());
-        return "addSmartphone";
     }
 
     @PostMapping("/addSmartphone")

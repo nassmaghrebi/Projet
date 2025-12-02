@@ -43,7 +43,7 @@ public class DashboardController {
         model.addAttribute("types", TypeAccessoire.values());
 
         model.addAttribute("couleurs", ProductController.getColorMap());
-        model.addAttribute("stockages", ProductController.getStorageMap());
+        //model.addAttribute("stockages", ProductController.getStorageMap());
 
         return "dashboard";
     }
