@@ -37,7 +37,7 @@
         </div>
         
         <div class="mt-3">
-            <label class="form-label">Smartphones compatibles :</label>
+            <label class="form-label">Smartphones compatibles (Optionnel) :</label>
             <div class="card p-3">
                 <div th:each="smartphone : ${smartphones}" class="form-check">
                     <input type="checkbox" class="form-check-input" th:value="${smartphone.id}" th:field="*{smartphones}" th:id="${'smartphone_' + smartphone.id}"/>
