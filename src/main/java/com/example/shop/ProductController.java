@@ -10,6 +10,8 @@ import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.ModelAttribute;
 import org.springframework.web.bind.annotation.PostMapping;
 
+import jakarta.servlet.http.HttpSession;
+
 
 @Controller
 public class ProductController {
@@ -21,7 +23,11 @@ public class ProductController {
     private AccessoireRepository accessoireRepository;
 
     @GetMapping("/addSmartphone")
-    public String showAddSmartphoneForm(Model model) {
+    public String showAddSmartphoneForm(Model model, HttpSession session) {
+        User user = (User) session.getAttribute("user");
+        if (user != null) {
+            model.addAttribute("user", user);
+        }
         model.addAttribute("smartphone", new Smartphone());
 
         Map<Integer, String> stockages = new LinkedHashMap<>();
@@ -55,7 +61,11 @@ public class ProductController {
     }
     
     @GetMapping("/addAccessoire")
-    public String showAddAccessoireForm(Model model) {
+    public String showAddAccessoireForm(Model model, HttpSession session) {
+        User user = (User) session.getAttribute("user");
+        if (user != null) {
+            model.addAttribute("user", user);
+        }
         model.addAttribute("accessoire", new Accessoire());
 
         model.addAttribute("types", TypeAccessoire.values());
