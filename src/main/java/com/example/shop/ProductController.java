@@ -25,10 +25,19 @@ public class ProductController {
     @GetMapping("/addSmartphone")
     public String showAddSmartphoneForm(Model model, HttpSession session) {
         User user = (User) session.getAttribute("user");
+        if (user == null) {
+            return "redirect:/login";
+        }
+
+        if (!"ADMIN".equals(user.getRole())) {
+            return "redirect:/";
+        }
+
         if (user != null) {
             model.addAttribute("user", user);
         }
         model.addAttribute("smartphone", new Smartphone());
+        
 
         Map<Integer, String> stockages = new LinkedHashMap<>();
         stockages.put(64, "64 GB");
@@ -76,6 +85,14 @@ public class ProductController {
     @GetMapping("/addAccessoire")
     public String showAddAccessoireForm(Model model, HttpSession session) {
         User user = (User) session.getAttribute("user");
+        if (user == null) {
+            return "redirect:/login";
+        }
+
+        if (!"ADMIN".equals(user.getRole())) {
+            return "redirect:/";
+        }
+        
         if (user != null) {
             model.addAttribute("user", user);
         }

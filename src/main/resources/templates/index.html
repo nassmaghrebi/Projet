@@ -47,6 +47,14 @@
 
         <div class="row mt-5 mx-4">
             <aside class="col-md-3 ms-md-4 me-md-4">
+                <h2 class="mb-3">Recherche</h2>
+                <form th:action="@{/(page=0)}" method="get" class="mb-4">
+                    <div class="input-group">
+                        <input type="text" name="search" class="form-control" placeholder="Que cherchez vous ?" th:value="${search}">
+                        <button type="submit" class="btn btn-dark">Rechercher</button>
+                    </div>
+                </form>
+
                 <h2 class="mb-3">Catégories</h2>
                 <div class="list-group shadow-sm">
                     <a href="#" class="list-group-item list-group-item-action d-flex justify-content-between align-items-center">
@@ -91,7 +99,7 @@
                                     <input type="hidden" name="productId" th:value="${product.id}">
 
                                     <div class="input-group mb-3">
-                                        <input type="number" name="quantity" class="form-control text-center" value="1" min="1" step="1">
+                                        <input type="number" name="quantity" class="form-control text-center" style="min-width: 60px;" value="1" min="1" step="1">
                                         <button type="submit" class="btn btn-dark">Add Basket</button>
                                     </div>
                                 </form>

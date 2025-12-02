@@ -43,6 +43,10 @@ public class HomeController {
     @GetMapping("/basket")
     public String basket(Model model, HttpSession session) {
         User user = (User) session.getAttribute("user");
+        if (user == null) {
+            return "redirect:/login";
+        }
+
         if (user != null) {
             model.addAttribute("user", user);
         }
