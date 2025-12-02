@@ -1,5 +1,6 @@
 package com.example.shop;
 
+import org.springframework.data.domain.Page;
 import java.util.List;
 
 import jakarta.servlet.http.HttpSession;
@@ -17,6 +18,7 @@ public class HomeController {
 
     @GetMapping("/")
     public String index(Model model, HttpSession session) {
+
         User user = (User) session.getAttribute("user");
         if (user != null) {
             model.addAttribute("user", user);
