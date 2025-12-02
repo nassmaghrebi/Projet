@@ -1,6 +1,6 @@
 package com.example.shop;
 
-import com.example.shop.entity.Product;
+
 import org.springframework.stereotype.Service;
 import org.springframework.web.context.annotation.SessionScope;
 
