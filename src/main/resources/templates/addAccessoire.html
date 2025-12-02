@@ -7,10 +7,11 @@
     <th:block th:replace="~{fragments/head :: head}"></th:block>
     <th:block th:replace="~{fragments/head :: header}"></th:block>
 </head>
-<body class="container mt-4">
-    <h2>Ajouter un Accessoire</h2>
+<body>
+    <div class="container mt-5">
+        <h2>Ajouter un Accessoire</h2>
 
-    <form th:action="@{/addAccessoire}" th:object="${accessoire}" method="post">
+        <form th:action="@{/addAccessoire}" th:object="${accessoire}" method="post">
 
         <div class="mb-3">
             <label class="form-label">Nom :</label>
@@ -46,7 +47,8 @@
             </div>
         </div>
 
-        <button type="submit" class="btn btn-primary mt-3">Ajouter l'Accessoire</button>
-    </form>
+            <button type="submit" class="btn btn-primary mt-3">Ajouter l'Accessoire</button>
+        </form>
+    </div>
 </body>
 </html>
