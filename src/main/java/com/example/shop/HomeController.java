@@ -31,7 +31,7 @@ public class HomeController {
         Page<Smartphone> smartphones = smartphoneRepository.findAll(Pageable.ofSize(20));
         smartphones.forEach(smartphone -> {
             System.out.println("Smartphone: " + smartphone.getBrand());
-            List<Accessoire> accessoires = accessoireRepository.findBySmartphone(smartphone);
+            List<Accessoire> accessoires = accessoireRepository.findBySmartphonesContaining(smartphone);
             accessoires.forEach(accessoire -> {
                 System.out.println("  Accessoire: " + accessoire.getType());
             });
