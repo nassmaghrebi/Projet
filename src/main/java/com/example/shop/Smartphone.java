@@ -2,7 +2,7 @@ package com.example.shop;
 
 import java.util.List;
 import jakarta.persistence.Entity;
-import jakarta.persistence.OneToMany;
+import jakarta.persistence.ManyToMany;
 import lombok.Data;
 import lombok.EqualsAndHashCode;
 import lombok.NoArgsConstructor;
@@ -18,7 +18,7 @@ public class Smartphone extends Product {
     private String color;
     private Integer storageCapacity;
 
-    @OneToMany(mappedBy = "smartphone")
+    @ManyToMany(mappedBy = "smartphones")
     private List<Accessoire> accessoires;
 
     public Smartphone(String name, Double price, String imageUrl, String description, String brand, String color, Integer storageCapacity) {

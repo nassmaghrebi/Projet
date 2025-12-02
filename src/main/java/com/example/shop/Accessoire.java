@@ -1,9 +1,12 @@
 package com.example.shop;
 
+import java.util.ArrayList;
+import java.util.List;
+
 import jakarta.persistence.Entity;
 import jakarta.persistence.EnumType;
 import jakarta.persistence.Enumerated;
-import jakarta.persistence.ManyToOne;
+import jakarta.persistence.ManyToMany;
 import lombok.Data;
 import lombok.EqualsAndHashCode;
 import lombok.NoArgsConstructor;
@@ -19,8 +22,8 @@ public class Accessoire extends Product {
     private TypeAccessoire type;
   
 
-    @ManyToOne
-    private Smartphone smartphone;
+    @ManyToMany
+    private List<Smartphone> smartphones = new ArrayList<>();
 
     public Accessoire(String name, Double price, String imageUrl, String description, TypeAccessoire type) {
         super(name, price, imageUrl, description);

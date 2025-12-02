@@ -7,5 +7,5 @@ import org.springframework.stereotype.Repository;
 
 @Repository
 public interface AccessoireRepository extends JpaRepository<Accessoire, Long> {
-    List<Accessoire> findBySmartphone(Smartphone smartphone);
+    List<Accessoire> findBySmartphonesContaining(Smartphone smartphone);
 }
