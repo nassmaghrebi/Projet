@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ajouter un Smartphone</title>
+    <th:block th:replace="~{fragments/head :: head}"></th:block>
+    <th:block th:replace="~{fragments/head :: header}"></th:block>
+</head>
+<body>
+    <div class="container mt-5">
+        <h2>Ajouter un Smartphone</h2>
+
+        <form th:action="@{/addSmartphone}" th:object="${smartphone}" method="post">
+
+            <div class="mb-3">
+                <label class="form-label">Nom du modèle :</label>
+                <input type="text" th:field="*{name}" class="form-control" placeholder="Entrez le nom du modèle" required/>
+            </div>
+            <div class="mb-3">
+                <label class="form-label">Prix :</label>
+                <input type="number" step="0.01" th:field="*{price}" class="form-control" placeholder="Entrez le prix" required/>
+            </div>
+            <div class="mb-3">
+                <label class="form-label">URL Image :</label>
+                <input type="text" th:field="*{imageUrl}" class="form-control" placeholder="Entrez l'URL de l'image" required/>
+            </div>
+            <div class="mb-3">
+                <label class="form-label">Description :</label>
+                <textarea th:field="*{description}" class="form-control" placeholder="Entrez la description" required></textarea>
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label">Marque :</label>
+                <input type="text" th:field="*{brand}" class="form-control" placeholder="Entrez la marque" required/>
+            </div>
+            <div class="mb-3">
+                <label class="form-label">Couleur :</label>
+                <select th:field="*{color}" class="form-select">
+                    <option value="" disabled selected>Choisissez une couleur</option>
+                    
+                    <option th:each="option : ${couleurs}"
+                            th:value="${option.key}"
+                            th:text="${option.value}">
+                    </option>
+                </select>
+            </div>
+            <div class="mb-3">
+                <label class="form-label">Stokage :</label>
+                <select th:field="*{storageCapacity}" class="form-select">
+                    <option value="" disabled selected>Choisissez la capacité de stockage</option>
+                    
+                    <option th:each="option : ${stockages}"
+                            th:value="${option.key}"
+                            th:text="${option.value}">
+                    </option>
+                </select>
+            </div>
+
+            <button type="submit" class="btn btn-primary">Ajouter le Smartphone</button>
+        </form>
+    </div>    
+</body>
+</html>

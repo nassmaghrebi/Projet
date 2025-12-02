@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <title>Retour Marché</title>
+    <th:block th:replace="~{fragments/head :: head}"></th:block>
+    <th:block th:replace="~{fragments/head :: header}"></th:block>
+</head>
+
+<body>
+    <div class="container mt-4">
+        <h2 class="text-center mb-4">Dashboard Administrateur</h2>
+
+        <div class="d-flex justify-content-center gap-3 mb-4">
+            <a href="/addSmartphone" class="btn btn-dark">Ajouter Smartphone</a>
+            <a href="/addAccessoire" class="btn btn-dark">Ajouter Accessoire</a>
+            <a href="/dashboard?section=delete" class="btn btn-danger">Supprimer Smartphone</a>
+            <a href="/dashboard?section=deleteAccessoire" class="btn btn-danger">Supprimer Accessoire</a>
+            <a href="/dashboard?section=users" class="btn btn-primary">Gestion des utilisateurs</a>
+        </div>
+    <!-- A REFAIRE -->
+        <div th:if="${section == 'delete'}" class="card p-4 shadow">
+            <h3>Supprimer un Smartphone</h3>
+
+            <table class="table mt-3">
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Nom</th>
+                        <th>Marque</th>
+                        <th>Prix</th>
+                        <th></th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    <tr th:each="sm : ${smartphones}">
+                        <td th:text="${sm.id}"></td>
+                        <td th:text="${sm.name}"></td>
+                        <td th:text="${sm.brand}"></td>
+                        <td th:text="${sm.price} + ' €'"></td>
+                        <td>
+                            <a th:href="@{'/deleteSmartphone/' + ${sm.id}}" class="btn btn-danger btn-sm">
+                                Supprimer
+                            </a>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    <!-- A REFAIRE -->
+        <div th:if="${section == 'deleteAccessoire'}" class="card p-4 shadow mt-4">
+            <h3>Supprimer un Accessoire</h3>
+
+            <table class="table mt-3">
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Nom</th>
+                        <th>Type</th>
+                        <th>Prix</th>
+                        <th>Smartphone</th>
+                        <th></th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    <tr th:each="acc : ${accessoires}">
+                        <td th:text="${acc.id}"></td>
+                        <td th:text="${acc.name}"></td>
+                        <td th:text="${acc.type}"></td>
+                        <td th:text="${acc.price} + ' €'"></td>
+                        <td th:text="${acc.smartphone != null ? acc.smartphone.brand + ' ' + acc.smartphone.name : 'Aucun'}"></td>
+
+                        <td>
+                            <a th:href="@{'/deleteAccessoire/' + ${acc.id}}" class="btn btn-danger btn-sm">
+                                Supprimer
+                            </a>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+
+        </div>
+        <div th:if="${section == 'users'}" class="card p-4 shadow mt-4">
+            <h3>Gestion des Utilisateurs</h3>
+
+            <table class="table mt-3">
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Nom</th>
+                        <th>Prénom</th>
+                        <th>Email</th>
+                        <th>Téléphone</th>
+                        <th>Rôle</th>
+                        <th></th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    <tr th:each="user : ${users}">
+                        <td th:text="${user.id}"></td>
+                        <td th:text="${user.nom}"></td>
+                        <td th:text="${user.prenom}"></td>
+                        <td th:text="${user.email}"></td>
+                        <td th:text="${user.telephone}"></td>
+                        <td th:text="${user.role}"></td>
+                        <td>
+                            <a th:href="@{'/deleteUser/' + ${user.id}}" class="btn btn-danger btn-sm">
+                                Supprimer
+                            </a>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</body>
+</html>
