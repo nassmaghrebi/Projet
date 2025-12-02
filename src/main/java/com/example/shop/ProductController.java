@@ -10,20 +10,17 @@ import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.ModelAttribute;
 import org.springframework.web.bind.annotation.PostMapping;
 
-
 @Controller
 public class ProductController {
-    
+
     @Autowired
     private SmartphoneRepository smartphoneRepository;
 
     @Autowired
     private AccessoireRepository accessoireRepository;
 
-    @GetMapping("/addSmartphone")
-    public String showAddSmartphoneForm(Model model) {
-        model.addAttribute("smartphone", new Smartphone());
-
+    // ---- Maps réutilisables dans dashboard ----
+    public static Map<Integer, String> getStorageMap() {
         Map<Integer, String> stockages = new LinkedHashMap<>();
         stockages.put(64, "64 GB");
         stockages.put(128, "128 GB");
@@ -31,8 +28,10 @@ public class ProductController {
         stockages.put(512, "512 GB");
         stockages.put(1024, "1 TB");
         stockages.put(2048, "2 TB");
-        model.addAttribute("stockages", stockages);
+        return stockages;
+    }
 
+    public static Map<String, String> getColorMap() {
         Map<String, String> couleurs = new LinkedHashMap<>();
         couleurs.put("Noir", "Noir");
         couleurs.put("Blanc", "Blanc");
@@ -42,34 +41,36 @@ public class ProductController {
         couleurs.put("Or", "Or");
         couleurs.put("Argent", "Argent");
         couleurs.put("Gris sidéral", "Gris sidéral");
-        model.addAttribute("couleurs", couleurs);
+        return couleurs;
+    }
 
+    // ---- ADD SMARTPHONE ----
+    @GetMapping("/addSmartphone")
+    public String showAddSmartphoneForm(Model model) {
+        model.addAttribute("smartphone", new Smartphone());
+        model.addAttribute("stockages", getStorageMap());
+        model.addAttribute("couleurs", getColorMap());
         return "addSmartphone";
     }
 
-    @SuppressWarnings("null")
     @PostMapping("/addSmartphone")
     public String addSmartphone(@ModelAttribute Smartphone smartphone) {
-        smartphoneRepository.save(smartphone);        
-        return "redirect:/";
+        smartphoneRepository.save(smartphone);
+        return "redirect:/dashboard?section=smartphone";
     }
-    
+
+    // ---- ADD ACCESSOIRE ----
     @GetMapping("/addAccessoire")
     public String showAddAccessoireForm(Model model) {
         model.addAttribute("accessoire", new Accessoire());
-
         model.addAttribute("types", TypeAccessoire.values());
-
         model.addAttribute("smartphones", smartphoneRepository.findAll());
-        
         return "addAccessoire";
     }
 
-    @SuppressWarnings("null")
     @PostMapping("/addAccessoire")
     public String addAccessoire(@ModelAttribute Accessoire accessoire) {
-        accessoireRepository.save(accessoire);        
-        return "redirect:/";
+        accessoireRepository.save(accessoire);
+        return "redirect:/dashboard?section=accessoire";
     }
-
 }

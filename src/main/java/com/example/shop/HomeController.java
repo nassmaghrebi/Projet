@@ -1,7 +1,6 @@
 package com.example.shop;
 
 import org.springframework.data.domain.Page;
-
 import java.util.List;
 
 import org.springframework.beans.factory.annotation.Autowired;
@@ -16,29 +15,27 @@ import jakarta.servlet.http.HttpSession;
 public class HomeController {
     
     @Autowired
-    SmartphoneRepository smartphoneRepository;
+    private SmartphoneRepository smartphoneRepository;
 
     @Autowired
-    AccessoireRepository accessoireRepository;
+    private AccessoireRepository accessoireRepository;
 
     @GetMapping("/")
     public String index(Model model, HttpSession session) {
+
         User user = (User) session.getAttribute("user");
         if (user != null) {
             model.addAttribute("user", user);
         }
-        
+
         Page<Smartphone> smartphones = smartphoneRepository.findAll(Pageable.ofSize(20));
         smartphones.forEach(smartphone -> {
-            System.out.println("Smartphone: " + smartphone.getBrand());
             List<Accessoire> accessoires = accessoireRepository.findBySmartphone(smartphone);
-            accessoires.forEach(accessoire -> {
-                System.out.println("  Accessoire: " + accessoire.getType());
-            });
             smartphone.setAccessoires(accessoires);
         });
+
         model.addAttribute("smartphones", smartphones);
-        System.out.println(smartphones);
+
         return "index";
     }
 
@@ -46,11 +43,5 @@ public class HomeController {
     public String basket() {
         return "basket";
     }
-
-    @GetMapping("/logout")
-        public String logout(HttpSession session) {
-            session.invalidate();
-            return "redirect:/";
-        }
 
 }
