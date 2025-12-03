@@ -76,7 +76,7 @@
                                     <a class="dropdown-item" href="/dashboard">Dashboard</a>
                                 </li>
 
-                                <li th:if="${user.role == 'USER'}">
+                                <li>
                                     <a class="dropdown-item" href="/profile">Mon profil</a>
                                 </li>
 
@@ -107,3 +107,16 @@
         </div>
     </nav>
 </header>
+
+<footer class="container-fluid bg-light text-center p-3 mt-5">
+    <p>&copy; <span id="year">2025</span> Site Spring - tous droits réservés</p>
+    <div class="d-flex justify-content-center">
+        <h2 class="h6 me-3 ">Follow us on:</h2>
+        <ul class="list-inline">
+            <li class="list-inline-item"><a href="https://www.facebook.com/backmarket/?locale=fr_FR"><img src="https://front-office.statics.backmarket.com/4e43c08f125069d3c15a15fc60864b4b9c45df57/img/socials/facebook-light.svg" alt="Facebook-link"></a></li>
+            <li class="list-inline-item"><a href="https://www.instagram.com/backmarket/"><img src="https://front-office.statics.backmarket.com/4e43c08f125069d3c15a15fc60864b4b9c45df57/img/socials/instagram-light.svg" alt="Instagram-link"></a></li>
+            <li class="list-inline-item"><a href="https://fr.linkedin.com/company/back-market"><img src="https://front-office.statics.backmarket.com/4e43c08f125069d3c15a15fc60864b4b9c45df57/img/socials/linkedin-light.svg" alt="Linkedin-link"></a></li>
+            <li class="list-inline-item"><a href="https://www.twitter.com/back_market"><img src="https://front-office.statics.backmarket.com/4e43c08f125069d3c15a15fc60864b4b9c45df57/img/socials/twitter-light.svg" alt="Twitter-link"></a></li>
+        </ul>
+    </div>
+</footer>
